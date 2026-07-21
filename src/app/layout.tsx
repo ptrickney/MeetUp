@@ -17,7 +17,7 @@ const nunito = Nunito({
 export const metadata: Metadata = {
   title: "Let's Meet Up",
   description:
-    "The dumbest useful way for friends who only ever say Let's Meet Up to actually Let's Meet Up.",
+    "Let's Meet Up — the dumbest useful way for friends who only ever say Let's Meet Up to actually Let's Meet Up.",
 };
 
 export default function RootLayout({

@@ -32,10 +32,14 @@ npm run dev
 
 ## Deploy on Vercel
 
+**Production:** https://meet-up-beryl-sigma.vercel.app/
+
 1. Import the repo in Vercel
 2. Set env vars `NEXT_PUBLIC_SUPABASE_URL` and `NEXT_PUBLIC_SUPABASE_ANON_KEY`
-3. Deploy
+3. Merge to `main` (or Deploy in the Vercel dashboard)
 4. Let's Meet Up
+
+> Note: `meet-up.vercel.app` is a different older project — use the `beryl-sigma` URL.
 
 ## Security note
 
