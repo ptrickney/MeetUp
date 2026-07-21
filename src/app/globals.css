@@ -1,0 +1,162 @@
+@import "tailwindcss";
+
+:root {
+  --bg: #0e1a17;
+  --bg-deep: #08120f;
+  --ink: #e8f5ef;
+  --muted: #8fb3a4;
+  --bubble: #1f6f54;
+  --bubble-bright: #2ea56f;
+  --bubble-ink: #f3fff8;
+  --incoming: #1a2c26;
+  --warn: #f0b429;
+  --grid-empty: rgba(255, 255, 255, 0.06);
+  --grid-mine: #2ea56f;
+  --grid-theirs: #3d7ea6;
+  --grid-both: #f0b429;
+  --font-display: var(--font-fredoka);
+  --font-body: var(--font-nunito);
+}
+
+@theme inline {
+  --color-background: var(--bg);
+  --color-foreground: var(--ink);
+  --font-sans: var(--font-body);
+  --font-display: var(--font-display);
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html,
+body {
+  min-height: 100%;
+}
+
+body {
+  margin: 0;
+  color: var(--ink);
+  font-family: var(--font-body), system-ui, sans-serif;
+  background: var(--bg-deep);
+}
+
+.chat-wallpaper {
+  background-color: var(--bg);
+  background-image:
+    radial-gradient(ellipse 80% 50% at 20% 10%, rgba(46, 165, 111, 0.18), transparent 55%),
+    radial-gradient(ellipse 70% 40% at 90% 80%, rgba(61, 126, 166, 0.16), transparent 50%),
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160' viewBox='0 0 160 160'%3E%3Cg fill='none' stroke='%232ea56f' stroke-opacity='0.11' stroke-width='1.4'%3E%3Cpath d='M28 34c8-10 22-8 28 2'/%3E%3Ccircle cx='118' cy='42' r='8'/%3E%3Cpath d='M40 110l10 8 10-14'/%3E%3Cpath d='M96 108c12 0 18 10 12 18'/%3E%3Cpath d='M70 28v16M62 36h16'/%3E%3Cpath d='M24 78h18M33 69v18'/%3E%3Cpath d='M130 90c-6 8-18 8-22-2'/%3E%3C/g%3E%3C/svg%3E");
+  background-size: auto, auto, 160px 160px;
+}
+
+@keyframes bubble-in {
+  from {
+    opacity: 0;
+    transform: translateY(12px) scale(0.96);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+@keyframes brand-pulse {
+  0%,
+  100% {
+    transform: scale(1);
+  }
+  50% {
+    transform: scale(1.02);
+  }
+}
+
+@keyframes cell-pop {
+  0% {
+    transform: scale(0.85);
+  }
+  60% {
+    transform: scale(1.08);
+  }
+  100% {
+    transform: scale(1);
+  }
+}
+
+@keyframes marquee {
+  from {
+    transform: translateX(0);
+  }
+  to {
+    transform: translateX(-50%);
+  }
+}
+
+.animate-bubble-in {
+  animation: bubble-in 0.45s ease-out both;
+}
+
+.animate-brand-pulse {
+  animation: brand-pulse 2.8s ease-in-out infinite;
+}
+
+.animate-cell-pop {
+  animation: cell-pop 0.28s ease-out;
+}
+
+.marquee-track {
+  display: flex;
+  width: max-content;
+  animation: marquee 28s linear infinite;
+}
+
+.bubble {
+  border-radius: 1.15rem 1.15rem 0.35rem 1.15rem;
+  background: var(--bubble);
+  color: var(--bubble-ink);
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.25);
+}
+
+.bubble-incoming {
+  border-radius: 1.15rem 1.15rem 1.15rem 0.35rem;
+  background: var(--incoming);
+  color: var(--ink);
+}
+
+.grid-scroll {
+  overflow-x: auto;
+  -webkit-overflow-scrolling: touch;
+}
+
+.slot-cell {
+  width: 2.35rem;
+  height: 2.35rem;
+  border-radius: 0.45rem;
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  background: var(--grid-empty);
+  transition: background 120ms ease, transform 120ms ease;
+  cursor: pointer;
+}
+
+.slot-cell:hover {
+  transform: scale(1.05);
+}
+
+.slot-cell[data-state="mine"] {
+  background: var(--grid-mine);
+}
+
+.slot-cell[data-state="theirs"] {
+  background: var(--grid-theirs);
+}
+
+.slot-cell[data-state="both"] {
+  background: var(--grid-both);
+  color: #1a1200;
+}
+
+.slot-cell[data-state="full"] {
+  background: linear-gradient(135deg, #f0b429, #2ea56f);
+  color: #102018;
+  font-weight: 800;
+}

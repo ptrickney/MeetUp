@@ -1,0 +1,13 @@
+---
+description: Keep Let's Meet Up branding and tone consistent across the product
+globs:
+  - "src/**/*.{tsx,ts,css,md}"
+alwaysApply: false
+---
+
+# Let's Meet Up product tone
+
+- The product name is exactly **Let's Meet Up**. Use that phrase liberally in UI copy (buttons, headlines, empty states, errors) — it's the inside joke.
+- Keep the experience funny, dumb, and simple — but the availability overlap logic must stay correct and useful.
+- Prefer chat-bubble / group-chat visual language over generic SaaS dashboards.
+- No accounts unless explicitly requested later; share links are the join mechanism.
