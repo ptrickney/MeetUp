@@ -24,7 +24,7 @@ export default function HomePage() {
 
       <section className="relative mx-auto flex min-h-[100svh] w-full max-w-3xl flex-col items-center justify-center px-5 py-16 text-center">
         <p className="animate-bubble-in mb-4 text-sm font-semibold uppercase tracking-[0.2em] text-[var(--muted)]">
-          group chat energy → calendar reality
+          Let&apos;s Meet Up · group chat energy → calendar reality
         </p>
 
         <h1 className="animate-brand-pulse font-[family-name:var(--font-fredoka)] text-5xl font-bold leading-[0.95] tracking-tight text-[var(--ink)] sm:text-7xl">
@@ -33,13 +33,13 @@ export default function HomePage() {
 
         <p className="animate-bubble-in mt-5 max-w-md text-lg text-[var(--muted)] [animation-delay:120ms]">
           The only app that understands your friendship is just three people
-          typing the same four words forever.
+          typing Let&apos;s Meet Up forever — until you actually Let&apos;s Meet Up.
         </p>
 
         <div className="animate-bubble-in mt-8 flex w-full justify-center [animation-delay:220ms]">
           <div className="bubble w-full max-w-md p-5 text-left">
             <p className="mb-4 font-[family-name:var(--font-fredoka)] text-xl">
-              Stop scrolling. Start overlapping.
+              Stop scrolling. Let&apos;s Meet Up.
             </p>
             <CreateMeetupForm />
           </div>
@@ -49,6 +49,8 @@ export default function HomePage() {
           <ChatPreview name="Tanveer" delay="0ms" />
           <ChatPreview name="You" delay="80ms" align="right" />
           <ChatPreview name="Zeitz" delay="160ms" />
+          <ChatPreview name="Tanveer" delay="240ms" />
+          <ChatPreview name="Zeitz" delay="320ms" align="right" />
         </div>
       </section>
     </main>

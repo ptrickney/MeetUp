@@ -33,3 +33,12 @@ export type OverlapSlot = {
   count: number;
   names: string[];
 };
+
+/** Contiguous hour block on one day (endHour exclusive). */
+export type OverlapRange = {
+  slot_date: string;
+  start_hour: number;
+  end_hour: number;
+  count: number;
+  names: string[];
+};
