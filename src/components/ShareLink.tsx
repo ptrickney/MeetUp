@@ -31,6 +31,9 @@ export function ShareLink({ slug }: { slug: string }) {
       >
         {copied ? "Copied. Let's Meet Up." : "Copy Let's Meet Up link"}
       </button>
+      <p className="w-full text-xs text-[var(--muted)]">
+        Send this so they can also Let&apos;s Meet Up.
+      </p>
     </div>
   );
 }

@@ -15,23 +15,26 @@ export function JoinForm({ slug }: { slug: string }) {
   return (
     <form
       action={formAction}
-      className="bubble-incoming animate-bubble-in mx-auto flex w-full max-w-md flex-col gap-3 p-5"
+      className="bubble-incoming animate-bubble-in mx-auto flex w-full max-w-lg flex-col gap-3 p-5"
     >
-      <p className="font-[family-name:var(--font-fredoka)] text-2xl font-semibold">
-        Let&apos;s Meet Up
-      </p>
-      <p className="text-sm text-[var(--muted)]">
-        Drop your name. Then paint the hours you can actually show up (wild
-        concept).
-      </p>
       <input type="hidden" name="slug" value={slug} />
-      <input
-        name="name"
-        required
-        maxLength={32}
-        placeholder="Your name"
-        className="rounded-2xl border border-white/10 bg-black/25 px-4 py-3 outline-none ring-[var(--bubble-bright)] placeholder:text-white/30 focus:ring-2"
-      />
+      <label className="flex flex-col gap-1.5">
+        <span className="font-[family-name:var(--font-fredoka)] text-xl font-semibold">
+          Your name to Let&apos;s Meet Up
+        </span>
+        <input
+          name="name"
+          required
+          autoFocus
+          maxLength={32}
+          placeholder="Type it. Let's Meet Up."
+          className="rounded-2xl border border-white/10 bg-black/25 px-4 py-3 text-base outline-none ring-[var(--bubble-bright)] placeholder:text-white/30 focus:ring-2"
+        />
+      </label>
+      <p className="text-sm text-[var(--muted)]">
+        Then paint the hours you can actually show up. Wild concept: Let&apos;s Meet
+        Up for real.
+      </p>
       {state?.error ? (
         <p className="text-sm text-red-200">{state.error}</p>
       ) : null}

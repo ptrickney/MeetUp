@@ -1,5 +1,5 @@
 import { addDays, format, parseISO } from "date-fns";
-import type { OverlapSlot, SlotKey } from "./types";
+import type { OverlapRange, OverlapSlot, SlotKey } from "./types";
 
 export function eachDate(startDate: string, endDate: string): string[] {
   const dates: string[] = [];
@@ -30,6 +30,48 @@ export function formatHour(hour: number): string {
 
 export function formatPrettyDate(date: string): string {
   return format(parseISO(date), "EEE M/d");
+}
+
+export function formatHourRange(startHour: number, endHourExclusive: number): string {
+  if (endHourExclusive <= startHour + 1) return formatHour(startHour);
+  return `${formatHour(startHour)}–${formatHour(endHourExclusive)}`;
+}
+
+/** Merge same-day consecutive hours with identical attendance into ranges. */
+export function collapseToRanges(slots: OverlapSlot[]): OverlapRange[] {
+  const ordered = [...slots].sort((a, b) => {
+    if (a.slot_date !== b.slot_date) return a.slot_date.localeCompare(b.slot_date);
+    return a.slot_hour - b.slot_hour;
+  });
+
+  const ranges: OverlapRange[] = [];
+
+  for (const slot of ordered) {
+    const namesKey = slot.names.join("|");
+    const prev = ranges[ranges.length - 1];
+    const prevNamesKey = prev?.names.join("|");
+
+    if (
+      prev &&
+      prev.slot_date === slot.slot_date &&
+      prev.count === slot.count &&
+      prevNamesKey === namesKey &&
+      prev.end_hour === slot.slot_hour
+    ) {
+      prev.end_hour = slot.slot_hour + 1;
+      continue;
+    }
+
+    ranges.push({
+      slot_date: slot.slot_date,
+      start_hour: slot.slot_hour,
+      end_hour: slot.slot_hour + 1,
+      count: slot.count,
+      names: slot.names,
+    });
+  }
+
+  return ranges;
 }
 
 export function computeOverlaps(

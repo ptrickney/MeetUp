@@ -129,7 +129,7 @@ export function AvailabilityGrid({
             Tap when you can Let&apos;s Meet Up
           </h2>
           <p className="text-sm text-[var(--muted)]">
-            Green = you · Blue = friends · Gold = overlap · Drag to paint
+            Green = you · Blue = friends · Gold = Let&apos;s Meet Up overlap · Drag to paint
           </p>
         </div>
         <button

@@ -51,7 +51,6 @@ export default async function MeetupPage({ params, searchParams }: PageProps) {
     name &&
     participants.find((p) => p.name.toLowerCase() === name.trim().toLowerCase());
 
-  // Auto-create participant for creator arriving via ?name=
   let current = me;
   if (name && !current) {
     const cleaned = name.trim().slice(0, 32);
@@ -83,36 +82,43 @@ export default async function MeetupPage({ params, searchParams }: PageProps) {
             Let&apos;s Meet Up
           </h1>
           <p className="mt-1 text-[var(--muted)]">
-            Started by <span className="text-[var(--ink)]">{typedMeetup.creator_name}</span> ·{" "}
-            {participants.length} friend{participants.length === 1 ? "" : "s"} in the loop
+            Started by{" "}
+            <span className="text-[var(--ink)]">{typedMeetup.creator_name}</span> who
+            said Let&apos;s Meet Up · {participants.length} friend
+            {participants.length === 1 ? "" : "s"} in the Let&apos;s Meet Up loop
           </p>
         </div>
         <ShareLink slug={slug} />
       </header>
 
-      <BestTimes overlaps={overlaps} totalPeople={participants.length} />
-
       {!current ? (
         <JoinForm slug={slug} />
       ) : (
-        <>
-          <p className="text-sm text-[var(--muted)]">
-            Signed in as <strong className="text-[var(--ink)]">{current.name}</strong> — painting
-            your &quot;Let&apos;s Meet Up&quot; hours.
-          </p>
-          <AvailabilityGrid
-            meetup={typedMeetup}
-            me={current}
-            participants={participants}
-            availability={availability}
-          />
-        </>
+        <p className="rounded-2xl border border-[var(--bubble-bright)]/30 bg-black/20 px-4 py-3 text-sm text-[var(--muted)]">
+          Signed in as <strong className="text-[var(--ink)]">{current.name}</strong> —
+          time to paint your Let&apos;s Meet Up hours.
+        </p>
+      )}
+
+      <BestTimes overlaps={overlaps} totalPeople={participants.length} />
+
+      {current ? (
+        <AvailabilityGrid
+          meetup={typedMeetup}
+          me={current}
+          participants={participants}
+          availability={availability}
+        />
+      ) : (
+        <p className="text-center text-sm text-[var(--muted)]">
+          Enter your name above to Let&apos;s Meet Up on the grid.
+        </p>
       )}
 
       {participants.length > 0 ? (
         <section className="bubble-incoming p-4">
           <h3 className="font-[family-name:var(--font-fredoka)] text-lg">
-            Who keeps saying it
+            Who keeps saying Let&apos;s Meet Up
           </h3>
           <ul className="mt-2 flex flex-wrap gap-2">
             {participants.map((p) => (
@@ -120,7 +126,7 @@ export default async function MeetupPage({ params, searchParams }: PageProps) {
                 key={p.id}
                 className="rounded-full bg-black/25 px-3 py-1 text-sm font-semibold"
               >
-                {p.name}
+                {p.name} · Let&apos;s Meet Up
               </li>
             ))}
           </ul>
