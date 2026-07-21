@@ -33,6 +33,10 @@ npm run dev
 ## Deploy on Vercel
 
 1. Import the repo in Vercel
-2. Set the same env vars
+2. Set env vars `NEXT_PUBLIC_SUPABASE_URL` and `NEXT_PUBLIC_SUPABASE_ANON_KEY`
 3. Deploy
 4. Let's Meet Up
+
+## Security note
+
+This is a **no-auth share-link** app. Supabase RLS allows public read/insert (and availability delete) so anyone with a meetup link can participate. That matches the product; don't store secrets in meetup titles/names.
